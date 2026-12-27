@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { buildWhatsAppUrl, COMPANY_INFO, formatIdr } from '../data/content';
+import { buildWhatsAppUrl, COMPANY_INFO } from '../data/content';
 import type { InquiryRecord, Lang, ProductItem, QuoteItem } from '../types/catalog';
 
 interface ContactSectionProps {
@@ -41,7 +41,7 @@ export function ContactSection({
     .map((item) => {
       const product = productMap.get(item.productId);
       if (!product) return null;
-      return `${product.sku} — ${product.nama} (${item.quantity} unit · ${formatIdr(product.harga, lang)})`;
+      return `${product.sku} — ${product.nama} (${item.quantity} unit)`;
     })
     .filter((x): x is string => Boolean(x));
 

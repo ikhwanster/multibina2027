@@ -28,24 +28,29 @@ export function Header({ lang, quoteCount, onOpenQuote }: HeaderProps) {
         : 'Quote List';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-slate-500 bg-[#475569]/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+          className="inline-flex items-center whitespace-nowrap shrink-0"
+          aria-label="PT. Multibina Teknika Utama"
         >
-          Multibina
+          <img
+            src="/assets/aistudio/Logo_f4aceb0c.png"
+            alt="PT. Multibina Teknika Utama"
+            className="h-9 w-auto object-contain"
+          />
         </a>
 
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-100"
         >
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap shrink-0 py-1 text-slate-600 transition-colors duration-150 hover:text-slate-950 hover:underline hover:underline-offset-8 decoration-slate-300"
+              className="whitespace-nowrap shrink-0 py-1 text-slate-100 transition-colors duration-150 hover:text-white hover:underline hover:underline-offset-8 decoration-slate-300"
             >
               {item.label}
             </a>
@@ -66,7 +71,7 @@ export function Header({ lang, quoteCount, onOpenQuote }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700 hover:bg-slate-50 md:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-400 text-white hover:bg-slate-500 md:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -74,14 +79,14 @@ export function Header({ lang, quoteCount, onOpenQuote }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-slate-500 bg-[#475569] px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-slate-100 hover:bg-slate-500/60 hover:text-white"
               >
                 {item.label}
               </a>

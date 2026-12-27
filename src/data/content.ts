@@ -41,13 +41,6 @@ export const COUNTRY_LABELS: Record<string, string> = {
   HKG: 'Hong Kong',
 };
 
-export function formatIdr(value: number, lang: Lang = 'id'): string {
-  if (!value || value < 10) {
-    return lang === 'id' ? 'Hubungi Kami' : 'Contact Us';
-  }
-  return `Rp ${Math.round(value).toLocaleString('id-ID')}`;
-}
-
 export function formatWeight(kg: number): string {
   if (!kg || kg <= 0) return '—';
   return `${kg.toLocaleString('id-ID')} kg`;

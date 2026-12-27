@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Plus, X } from 'lucide-react';
-import { COUNTRY_LABELS, DIVISIONS, formatIdr, formatWeight } from '../data/content';
+import { COUNTRY_LABELS, DIVISIONS, formatWeight } from '../data/content';
 import type { Lang, ProductItem } from '../types/catalog';
 import { CatalogImage } from './CatalogImage';
 
@@ -103,16 +103,6 @@ export function CompareModal({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 text-xs sm:text-sm">
-              <tr>
-                <td className="py-3 pr-4 font-medium text-slate-500">
-                  {lang === 'id' ? 'Harga Referensi' : 'Ref. Price'}
-                </td>
-                {products.map((p) => (
-                  <td key={p.no} className="px-4 py-3 font-mono text-sm font-semibold text-slate-900 tabular-nums">
-                    {formatIdr(p.harga, lang)}
-                  </td>
-                ))}
-              </tr>
               <tr>
                 <td className="py-3 pr-4 font-medium text-slate-500">
                   {lang === 'id' ? 'Divisi' : 'Division'}

@@ -4,7 +4,6 @@ import {
   buildWhatsAppUrl,
   COUNTRY_LABELS,
   DIVISIONS,
-  formatIdr,
   formatWeight,
 } from '../data/content';
 import type { Lang, ProductItem } from '../types/catalog';
@@ -55,7 +54,7 @@ export function ProductDetailModal({
         : 'Import';
 
   const waHref = buildWhatsAppUrl(
-    `Halo Multibina, saya ingin menanyakan harga & ketersediaan untuk:\n• [${product.sku}] ${product.nama}\n• Jumlah: ${qty} unit\n• Harga referensi: ${formatIdr(product.harga, 'id')}`
+    `Halo Multibina, saya ingin menanyakan penawaran & ketersediaan untuk:\n• [${product.sku}] ${product.nama}\n• Jumlah: ${qty} unit`
   );
 
   const downloadSpecSheet = () => {
@@ -69,7 +68,6 @@ export function ProductDetailModal({
       `Klasifikasi   : ${klasLabel}`,
       `Negara Asal   : ${countryName} (${product.negara})`,
       `Berat         : ${formatWeight(product.berat)}`,
-      `Harga Ref.    : ${formatIdr(product.harga, lang)}`,
       `Standar       : ${product.standards.length > 0 ? product.standards.join(', ') : '-'}`,
       ``,
       `FUNGSI`,
@@ -136,14 +134,6 @@ export function ProductDetailModal({
 
               <div className="mt-4 divide-y divide-slate-100 rounded-md border border-slate-200 bg-[#F8FAFC] text-xs">
                 <div className="flex items-center justify-between px-3.5 py-2.5">
-                  <span className="text-slate-500">
-                    {lang === 'id' ? 'Harga Referensi' : 'Reference Price'}
-                  </span>
-                  <span className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
-                    {formatIdr(product.harga, lang)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between px-3.5 py-2.5">
                   <span className="text-slate-500">{lang === 'id' ? 'Divisi' : 'Division'}</span>
                   <span className="font-medium text-slate-900">{divisionLabel}</span>
                 </div>
@@ -202,8 +192,8 @@ export function ProductDetailModal({
 
               <p className="mt-4 text-xs text-slate-500">
                 {lang === 'id'
-                  ? 'Harga yang tercantum bersifat referensi dan dapat berubah mengikuti kurs, pajak, ongkos kirim, atau konfigurasi aksesoris.'
-                  : 'Listed prices are reference figures and may vary by exchange rate, taxes, shipping, or optional accessories.'}
+                  ? 'Hubungi tim sales kami melalui formulir penawaran atau WhatsApp untuk informasi harga resmi dan ketersediaan unit.'
+                  : 'Contact our sales team via the quote form or WhatsApp for formal pricing and unit availability.'}
               </p>
             </div>
           </div>

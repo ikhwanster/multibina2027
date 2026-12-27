@@ -10,7 +10,7 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import { COUNTRY_LABELS, DIVISIONS, formatIdr, formatWeight } from '../data/content';
+import { COUNTRY_LABELS, DIVISIONS, formatWeight } from '../data/content';
 import type {
   ClassificationFilter,
   DivisionId,
@@ -34,7 +34,7 @@ interface ProductCatalogProps {
   onAddToQuote: (productId: number) => void;
 }
 
-type SortKey = 'default' | 'price-asc' | 'price-desc' | 'name' | 'weight-desc';
+type SortKey = 'default' | 'name' | 'sku' | 'weight-desc';
 
 const PER_PAGE = 24;
 
@@ -87,16 +87,8 @@ export function ProductCatalog({
       return haystack.includes(q);
     });
 
-    if (sortBy === 'price-asc') {
-      return [...list].sort((a, b) => {
-        if (a.harga === 0 && b.harga === 0) return a.no - b.no;
-        if (a.harga === 0) return 1;
-        if (b.harga === 0) return -1;
-        return a.harga - b.harga;
-      });
-    }
-    if (sortBy === 'price-desc') {
-      return [...list].sort((a, b) => b.harga - a.harga);
+    if (sortBy === 'sku') {
+      return [...list].sort((a, b) => a.sku.localeCompare(b.sku));
     }
     if (sortBy === 'name') {
       return [...list].sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
@@ -151,8 +143,8 @@ export function ProductCatalog({
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               {lang === 'id'
-                ? 'Data produk, harga referensi, negara asal, berat, serta klasifikasi Lokal/Impor bersumber langsung dari e-katalog Multibina.'
-                : 'Live product data, reference IDR pricing, country of origin, weight, and Local/Import classification sourced from the Multibina e-catalog.'}
+                ? 'Data produk, negara asal, berat, serta klasifikasi Lokal/Impor bersumber langsung dari e-katalog Multibina. Hubungi tim kami untuk penawaran harga resmi.'
+                : 'Live product data, country of origin, weight, and Local/Import classification sourced from the Multibina e-catalog. Contact our team for formal quotations.'}
             </p>
           </div>
 
@@ -258,9 +250,8 @@ export function ProductCatalog({
               className="h-10 rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none cursor-pointer"
             >
               <option value="default">{lang === 'id' ? 'Urutan Katalog' : 'Catalog Order'}</option>
-              <option value="price-asc">{lang === 'id' ? 'Harga Terendah' : 'Price: Low to High'}</option>
-              <option value="price-desc">{lang === 'id' ? 'Harga Tertinggi' : 'Price: High to Low'}</option>
               <option value="name">{lang === 'id' ? 'Nama A–Z' : 'Name A–Z'}</option>
+              <option value="sku">{lang === 'id' ? 'Kode / SKU' : 'Model / SKU'}</option>
               <option value="weight-desc">{lang === 'id' ? 'Berat Terbesar' : 'Heaviest First'}</option>
             </select>
 
@@ -451,11 +442,11 @@ export function ProductCatalog({
                     </p>
 
                     <div className="mt-auto pt-4">
-                      <div className="flex items-baseline justify-between gap-2 border-t border-slate-100 pt-3">
-                        <span className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
-                          {formatIdr(product.harga, lang)}
+                      <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                        <span className="truncate font-medium text-slate-700">
+                          {divisionLabel(product.division)}
                         </span>
-                        <span className="text-[11px] text-slate-400 truncate">
+                        <span className="font-mono text-[11px] text-slate-500 truncate shrink-0">
                           {product.standards[0] ?? product.sku}
                         </span>
                       </div>
@@ -525,7 +516,7 @@ export function ProductCatalog({
                   <th className="px-3 py-3">{lang === 'id' ? 'Nama Produk' : 'Product Name'}</th>
                   <th className="px-3 py-3">{lang === 'id' ? 'Asal' : 'Origin'}</th>
                   <th className="px-3 py-3">{lang === 'id' ? 'Berat' : 'Weight'}</th>
-                  <th className="px-3 py-3 text-right">{lang === 'id' ? 'Harga Referensi' : 'Ref. Price'}</th>
+                  <th className="px-3 py-3">{lang === 'id' ? 'Standar' : 'Standards'}</th>
                   <th className="py-3 pl-3 pr-4 text-right">{lang === 'id' ? 'Aksi' : 'Actions'}</th>
                 </tr>
               </thead>
@@ -578,8 +569,8 @@ export function ProductCatalog({
                       <td className="px-3 py-3.5 font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
                         {formatWeight(product.berat)}
                       </td>
-                      <td className="px-3 py-3.5 text-right font-mono text-xs font-semibold text-slate-900 tabular-nums whitespace-nowrap">
-                        {formatIdr(product.harga, lang)}
+                      <td className="px-3 py-3.5 font-mono text-xs text-slate-600 whitespace-nowrap">
+                        {product.standards.length > 0 ? product.standards.join(' · ') : '—'}
                       </td>
                       <td className="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-2">

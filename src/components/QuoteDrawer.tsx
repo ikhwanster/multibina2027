@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, Download, MessageCircle, Minus, Plus, Trash2, X } from 'lucide-react';
-import { buildWhatsAppUrl, formatIdr } from '../data/content';
+import { buildWhatsAppUrl, formatWeight } from '../data/content';
 import type { Lang, ProductItem, QuoteItem } from '../types/catalog';
 import { CatalogImage } from './CatalogImage';
 
@@ -50,11 +50,6 @@ export function QuoteDrawer({
     .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 
   const totalUnits = resolved.reduce((acc, row) => acc + row.quantity, 0);
-  const estimatedSubtotal = resolved.reduce(
-    (acc, row) => acc + (row.product.harga > 0 ? row.product.harga * row.quantity : 0),
-    0
-  );
-  const hasUnpricedItems = resolved.some((row) => !row.product.harga || row.product.harga < 10);
 
   const buildSummaryText = () => {
     const header =
@@ -63,13 +58,9 @@ export function QuoteDrawer({
         : 'Request for Quotation List — PT. Multibina Teknika Utama';
     const rows = resolved.map(
       (r, idx) =>
-        `${idx + 1}. [${r.product.sku}] ${r.product.nama} (${r.product.klasifikasi}/${r.product.negara}) — Qty: ${r.quantity} × ${formatIdr(r.product.harga, lang)}`
+        `${idx + 1}. [${r.product.sku}] ${r.product.nama} (${r.product.klasifikasi}/${r.product.negara}) — Qty: ${r.quantity}`
     );
-    const totalLine =
-      estimatedSubtotal > 0
-        ? `\n${lang === 'id' ? 'Estimasi Subtotal Referensi' : 'Estimated Reference Subtotal'}: ${formatIdr(estimatedSubtotal, lang)}${hasUnpricedItems ? (lang === 'id' ? ' (+ item konfirmasi harga)' : ' (+ items pending quote)') : ''}`
-        : '';
-    return [header, '', ...rows, totalLine].filter(Boolean).join('\n');
+    return [header, '', ...rows].join('\n');
   };
 
   const handleCopy = async () => {
@@ -83,7 +74,7 @@ export function QuoteDrawer({
   };
 
   const handleExportCsv = () => {
-    const header = 'No,Catalog No,SKU,Product Name,Classification,Origin,Weight (kg),Unit Ref Price (IDR),Quantity,Subtotal (IDR)';
+    const header = 'No,Catalog No,SKU,Product Name,Classification,Origin,Weight (kg),Quantity';
     const rows = resolved.map((r, i) =>
       [
         i + 1,
@@ -93,9 +84,7 @@ export function QuoteDrawer({
         r.product.klasifikasi,
         r.product.negara,
         r.product.berat,
-        r.product.harga,
         r.quantity,
-        r.product.harga * r.quantity,
       ].join(',')
     );
     const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
@@ -186,8 +175,8 @@ export function QuoteDrawer({
                       {product.nama}
                     </p>
                     <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-slate-800 tabular-nums">
-                        {formatIdr(product.harga, lang)}
+                      <span className="font-mono text-xs text-slate-500 tabular-nums">
+                        {formatWeight(product.berat)}
                       </span>
                       <div className="inline-flex items-center rounded border border-slate-200">
                         <button
@@ -220,24 +209,6 @@ export function QuoteDrawer({
 
         {resolved.length > 0 && (
           <div className="border-t border-slate-200 bg-[#F8FAFC] p-6">
-            <div className="mb-4 flex items-baseline justify-between gap-2">
-              <span className="text-xs text-slate-600">
-                {lang === 'id' ? 'Estimasi Subtotal Ref.' : 'Est. Ref. Subtotal'}
-              </span>
-              <div className="text-right">
-                <p className="font-mono text-base font-bold text-slate-900 tabular-nums">
-                  {estimatedSubtotal > 0 ? formatIdr(estimatedSubtotal, lang) : formatIdr(0, lang)}
-                </p>
-                {hasUnpricedItems && (
-                  <p className="text-[11px] text-slate-500">
-                    {lang === 'id'
-                      ? 'Termasuk item konfirmasi harga'
-                      : 'Excludes items pending quote'}
-                  </p>
-                )}
-              </div>
-            </div>
-
             <div className="flex items-center gap-2">
               <button
                 type="button"
