@@ -1,0 +1,6 @@
+{
+  "name": "PT. Multibina Teknika Utama",
+  "description": "Situs profil perusahaan dan katalog produk interaktif peralatan laboratorium, teknik sipil, geologi, ilmiah, lingkungan, dan layanan kalibrasi PT. Multibina Teknika Utama.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
