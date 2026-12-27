@@ -8,6 +8,7 @@ import {
   List,
   Plus,
   Search,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { COUNTRY_LABELS, DIVISIONS, formatWeight } from '../data/content';
@@ -59,6 +60,12 @@ export function ProductCatalog({
   const [sortBy, setSortBy] = useState<SortKey>('default');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [page, setPage] = useState(1);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  const activeSecondaryFilterCount =
+    (klasifikasi !== 'all' ? 1 : 0) +
+    (country !== 'all' ? 1 : 0) +
+    (sortBy !== 'default' ? 1 : 0);
 
   const countryOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -129,26 +136,26 @@ export function ProductCatalog({
     DIVISIONS.find((d) => d.id === id)?.label[lang] ?? id;
 
   return (
-    <section id="katalog" className="border-t border-slate-200 bg-white py-20 lg:py-24">
+    <section id="katalog" className="border-t border-slate-200 bg-white py-14 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-wide text-[#1D4ED8]">
               {lang === 'id' ? 'Katalog Produk Interaktif' : 'Interactive Product Catalog'}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl text-balance">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl text-balance">
               {lang === 'id'
                 ? 'Jelajahi 660 instrumen & perangkat laboratorium resmi'
                 : 'Browse 660 laboratory, civil & didactic instruments'}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base">
               {lang === 'id'
                 ? 'Data produk, negara asal, berat, serta klasifikasi Lokal/Impor bersumber langsung dari e-katalog Multibina. Hubungi tim kami untuk penawaran harga resmi.'
                 : 'Live product data, country of origin, weight, and Local/Import classification sourced from the Multibina e-catalog. Contact our team for formal quotations.'}
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start lg:self-end text-sm text-slate-500 tabular-nums">
+          <div className="flex items-center gap-2 self-start lg:self-end text-xs sm:text-sm text-slate-500 tabular-nums">
             <span className="font-mono font-semibold text-slate-900">
               {filteredProducts.length.toLocaleString('id-ID')}
             </span>
@@ -160,8 +167,8 @@ export function ProductCatalog({
           </div>
         </div>
 
-        {/* Division tabs */}
-        <div className="mt-10 flex items-center gap-1 overflow-x-auto border-b border-slate-200 pb-px">
+        {/* Division tabs — smooth horizontal snap scroll on mobile/tablet */}
+        <div className="no-scrollbar mt-7 flex items-center gap-1 overflow-x-auto snap-x border-b border-slate-200 pb-px sm:mt-10 -mx-4 px-4 sm:mx-0 sm:px-0">
           {DIVISIONS.map((tab) => {
             const active = division === tab.id;
             const count = divisionCounts[tab.id] ?? 0;
@@ -170,43 +177,92 @@ export function ProductCatalog({
                 key={tab.id}
                 type="button"
                 onClick={() => setDivision(tab.id)}
-                className={`relative -mb-px flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative -mb-px flex min-h-[44px] snap-start items-center gap-1.5 border-b-2 px-3.5 py-2.5 text-xs sm:text-sm sm:gap-2 sm:px-4 sm:py-3 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'border-[#1D4ED8] text-[#1D4ED8]'
                     : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900'
                 }`}
               >
                 <span>{tab.label[lang]}</span>
-                <span className="font-mono text-xs text-slate-400 tabular-nums">{count}</span>
+                <span className="font-mono text-[11px] sm:text-xs text-slate-400 tabular-nums">{count}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Filter toolbar */}
-        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative flex-1 max-w-md">
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                lang === 'id'
-                  ? 'Cari nama, tipe/SKU, fungsi, atau standar...'
-                  : 'Search name, model/SKU, function, or standard...'
-              }
-              aria-label={lang === 'id' ? 'Cari produk' : 'Search products'}
-              className="h-10 w-full rounded-md border border-slate-200 bg-[#F8FAFC] pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
-            />
+        {/* Filter toolbar — compact row + collapsible panel on mobile/tablet */}
+        <div className="mt-5 flex flex-col gap-3 lg:mt-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center gap-2 lg:flex-1 lg:max-w-md">
+            <div className="relative flex-1">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={
+                  lang === 'id'
+                    ? 'Cari nama, SKU, fungsi...'
+                    : 'Search name, SKU, function...'
+                }
+                aria-label={lang === 'id' ? 'Cari produk' : 'Search products'}
+                className="h-11 w-full rounded-md border border-slate-200 bg-[#F8FAFC] pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1D4ED8] focus:bg-white focus:outline-none lg:h-10"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((prev) => !prev)}
+              aria-expanded={mobileFiltersOpen}
+              className={`inline-flex h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer lg:hidden ${
+                mobileFiltersOpen || activeSecondaryFilterCount > 0
+                  ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
+                  : 'border-slate-200 bg-white text-slate-700'
+              }`}
+            >
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              <span>
+                Filter{activeSecondaryFilterCount > 0 ? ` (${activeSecondaryFilterCount})` : ''}
+              </span>
+            </button>
+
+            <div className="inline-flex h-11 shrink-0 rounded-md border border-slate-200 bg-[#F1F5F9] p-0.5 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                aria-label={lang === 'id' ? 'Tampilan Grid' : 'Grid View'}
+                className={`inline-flex h-full w-10 items-center justify-center rounded-[5px] transition-colors cursor-pointer ${
+                  viewMode === 'grid'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <LayoutGrid className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('table')}
+                aria-label={lang === 'id' ? 'Tampilan Tabel' : 'Table View'}
+                className={`inline-flex h-full w-10 items-center justify-center rounded-[5px] transition-colors cursor-pointer ${
+                  viewMode === 'table'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <List className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div
+            className={`${
+              mobileFiltersOpen ? 'grid' : 'hidden'
+            } grid-cols-1 gap-2.5 rounded-lg border border-slate-200 bg-[#F8FAFC] p-3 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-center lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0`}
+          >
             {/* Classification segmented control */}
-            <div className="inline-flex h-10 items-center rounded-md border border-slate-200 bg-[#F1F5F9] p-0.5 text-xs">
+            <div className="grid h-11 grid-cols-3 items-center rounded-md border border-slate-200 bg-[#F1F5F9] p-0.5 text-xs lg:inline-flex lg:h-10">
               {(
                 [
                   { id: 'all', label: lang === 'id' ? 'Semua' : 'All' },
@@ -233,7 +289,7 @@ export function ProductCatalog({
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               aria-label={lang === 'id' ? 'Filter negara asal' : 'Filter origin country'}
-              className="h-10 rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none cursor-pointer"
+              className="h-11 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none cursor-pointer lg:h-10 lg:w-auto"
             >
               <option value="all">{lang === 'id' ? 'Semua Negara' : 'All Countries'}</option>
               {countryOptions.map(([code, cnt]) => (
@@ -247,7 +303,7 @@ export function ProductCatalog({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label={lang === 'id' ? 'Urutkan' : 'Sort'}
-              className="h-10 rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none cursor-pointer"
+              className="h-11 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-[#1D4ED8] focus:outline-none cursor-pointer lg:h-10 lg:w-auto"
             >
               <option value="default">{lang === 'id' ? 'Urutan Katalog' : 'Catalog Order'}</option>
               <option value="name">{lang === 'id' ? 'Nama A–Z' : 'Name A–Z'}</option>
@@ -255,7 +311,7 @@ export function ProductCatalog({
               <option value="weight-desc">{lang === 'id' ? 'Berat Terbesar' : 'Heaviest First'}</option>
             </select>
 
-            <div className="inline-flex rounded-md border border-slate-200 bg-[#F1F5F9] p-0.5">
+            <div className="hidden rounded-md border border-slate-200 bg-[#F1F5F9] p-0.5 lg:inline-flex">
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
@@ -337,18 +393,17 @@ export function ProductCatalog({
 
         {/* Loading / Error / Empty / Data */}
         {loading ? (
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="overflow-hidden rounded-lg border border-slate-200 bg-white"
+                className="overflow-hidden rounded-md border border-slate-200 bg-white sm:rounded-lg"
               >
-                <div className="aspect-[4/3] animate-pulse bg-slate-100" />
-                <div className="space-y-3 p-5">
-                  <div className="h-3 w-1/3 animate-pulse rounded bg-slate-100" />
-                  <div className="h-5 w-4/5 animate-pulse rounded bg-slate-100" />
-                  <div className="h-4 w-full animate-pulse rounded bg-slate-100" />
-                  <div className="h-4 w-2/3 animate-pulse rounded bg-slate-100" />
+                <div className="aspect-square animate-pulse bg-slate-100 sm:aspect-[4/3]" />
+                <div className="space-y-2 p-2 sm:space-y-3 sm:p-5">
+                  <div className="h-2.5 w-1/2 animate-pulse rounded bg-slate-100 sm:h-3 sm:w-1/3" />
+                  <div className="h-3.5 w-full animate-pulse rounded bg-slate-100 sm:h-5 sm:w-4/5" />
+                  <div className="hidden h-4 w-full animate-pulse rounded bg-slate-100 sm:block" />
                 </div>
               </div>
             ))}
@@ -386,7 +441,7 @@ export function ProductCatalog({
             </button>
           </div>
         ) : viewMode === 'grid' ? (
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-8 sm:gap-4 lg:gap-6">
             {pageItems.map((product) => {
               const inQuote = quoteIds.has(product.no);
               const isCompared = compareIds.includes(product.no);
@@ -395,12 +450,12 @@ export function ProductCatalog({
               return (
                 <article
                   key={product.no}
-                  className="group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white transition-colors duration-150 hover:border-slate-300"
+                  className="group flex flex-col overflow-hidden rounded-md border border-slate-200 bg-white transition-colors duration-150 hover:border-slate-300 sm:rounded-lg"
                 >
                   <button
                     type="button"
                     onClick={() => onSelectProduct(product)}
-                    className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-white p-4 text-left cursor-pointer"
+                    className="relative aspect-square w-full overflow-hidden border-b border-slate-100 bg-white p-1.5 text-left cursor-pointer sm:aspect-[4/3] sm:p-4"
                   >
                     <CatalogImage
                       product={product}
@@ -408,8 +463,8 @@ export function ProductCatalog({
                     />
                   </button>
 
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                  <div className="flex flex-1 flex-col p-2 sm:p-4 lg:p-5">
+                    <div className="flex items-center justify-between gap-1 text-[10px] text-slate-500 sm:gap-2 sm:text-xs">
                       <span className="truncate">
                         {product.klasifikasi === 'LOCAL'
                           ? lang === 'id'
@@ -420,9 +475,11 @@ export function ProductCatalog({
                             : 'Import'}
                         {' · '}
                         {product.negara}
-                        {product.berat > 0 ? ` · ${formatWeight(product.berat)}` : ''}
+                        {product.berat > 0 && (
+                          <span className="hidden sm:inline">{` · ${formatWeight(product.berat)}`}</span>
+                        )}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-400 tabular-nums shrink-0">
+                      <span className="hidden font-mono text-[11px] text-slate-400 tabular-nums shrink-0 sm:inline">
                         #{String(product.no).padStart(3, '0')}
                       </span>
                     </div>
@@ -430,19 +487,19 @@ export function ProductCatalog({
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="mt-2 text-left cursor-pointer"
+                      className="mt-1 text-left cursor-pointer sm:mt-2"
                     >
-                      <h3 className="font-display text-base font-semibold leading-snug text-slate-900 line-clamp-2 group-hover:text-[#1D4ED8] transition-colors">
+                      <h3 className="font-display text-[11px] font-semibold leading-tight text-slate-900 line-clamp-2 group-hover:text-[#1D4ED8] transition-colors sm:text-sm sm:leading-snug lg:text-base">
                         {product.nama}
                       </h3>
                     </button>
 
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-1.5 hidden line-clamp-2 text-xs leading-relaxed text-slate-600 sm:block">
                       {product.fungsi || divisionLabel(product.division)}
                     </p>
 
-                    <div className="mt-auto pt-4">
-                      <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                    <div className="mt-auto pt-2 sm:pt-4">
+                      <div className="hidden items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500 sm:flex">
                         <span className="truncate font-medium text-slate-700">
                           {divisionLabel(product.division)}
                         </span>
@@ -451,9 +508,9 @@ export function ProductCatalog({
                         </span>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between gap-3">
+                      <div className="mt-1 flex items-center justify-between gap-2 sm:mt-4 sm:gap-3">
                         <label
-                          className={`inline-flex items-center gap-1.5 text-xs select-none ${
+                          className={`hidden items-center gap-1.5 text-xs select-none sm:inline-flex ${
                             compareDisabled
                               ? 'text-slate-300 cursor-not-allowed'
                               : 'text-slate-600 hover:text-slate-900 cursor-pointer'
@@ -469,11 +526,11 @@ export function ProductCatalog({
                           <span>{lang === 'id' ? 'Bandingkan' : 'Compare'}</span>
                         </label>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex w-full items-center gap-2 sm:w-auto">
                           <button
                             type="button"
                             onClick={() => onSelectProduct(product)}
-                            className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-slate-950 whitespace-nowrap cursor-pointer"
+                            className="hidden items-center gap-1 px-2 py-1.5 text-xs font-medium text-slate-700 hover:text-slate-950 whitespace-nowrap cursor-pointer sm:inline-flex"
                           >
                             <span>{lang === 'id' ? 'Detail' : 'Details'}</span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -481,7 +538,7 @@ export function ProductCatalog({
                           <button
                             type="button"
                             onClick={() => onAddToQuote(product.no)}
-                            className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                            className={`inline-flex w-full items-center justify-center gap-1 rounded px-1.5 py-1 text-[10px] font-medium transition-colors whitespace-nowrap cursor-pointer sm:w-auto sm:rounded-md sm:px-3 sm:py-1.5 sm:text-xs ${
                               inQuote
                                 ? 'bg-slate-900 text-white hover:bg-slate-800'
                                 : 'bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE]'
@@ -489,13 +546,23 @@ export function ProductCatalog({
                           >
                             {inQuote ? (
                               <>
-                                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>{lang === 'id' ? 'Ditambahkan' : 'Added'}</span>
+                                <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                                <span>
+                                  <span className="sm:hidden">{lang === 'id' ? 'Ada' : 'Added'}</span>
+                                  <span className="hidden sm:inline">
+                                    {lang === 'id' ? 'Ditambahkan' : 'Added'}
+                                  </span>
+                                </span>
                               </>
                             ) : (
                               <>
-                                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>{lang === 'id' ? 'Penawaran' : 'Quote'}</span>
+                                <Plus className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                                <span>
+                                  <span className="sm:hidden">{lang === 'id' ? 'Pesan' : 'Quote'}</span>
+                                  <span className="hidden sm:inline">
+                                    {lang === 'id' ? 'Penawaran' : 'Quote'}
+                                  </span>
+                                </span>
                               </>
                             )}
                           </button>
@@ -626,12 +693,12 @@ export function ProductCatalog({
                   )} of ${filteredProducts.length} products`}
             </p>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
               <button
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => goToPage(safePage - 1)}
-                className="inline-flex h-9 items-center gap-1 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-md border border-slate-200 bg-white px-4 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer lg:min-h-[36px] lg:px-3"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>{lang === 'id' ? 'Sebelumnya' : 'Prev'}</span>
@@ -645,7 +712,7 @@ export function ProductCatalog({
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => goToPage(safePage + 1)}
-                className="inline-flex h-9 items-center gap-1 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded-md border border-slate-200 bg-white px-4 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer lg:min-h-[36px] lg:px-3"
               >
                 <span>{lang === 'id' ? 'Berikutnya' : 'Next'}</span>
                 <ChevronRight className="h-4 w-4" />

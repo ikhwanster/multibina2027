@@ -93,18 +93,22 @@ export function ProductDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/55 p-0 backdrop-blur-[2px] md:items-center md:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xl"
+        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-xl md:max-h-[90vh] md:rounded-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <div
+          className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-slate-300 md:hidden"
+          aria-hidden="true"
+        />
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 sm:px-6 sm:py-4">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 sm:gap-2 sm:text-xs">
             <span className="font-mono font-medium text-slate-800 tabular-nums">
               #{String(product.no).padStart(3, '0')}
             </span>
@@ -119,14 +123,14 @@ export function ProductDetailModal({
             type="button"
             onClick={onClose}
             aria-label={lang === 'id' ? 'Tutup detail' : 'Close details'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer shrink-0"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer md:h-9 md:w-9"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="overflow-y-auto p-6">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <div className="overflow-y-auto p-4 sm:p-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-5">
               <div className="aspect-[4/3] w-full overflow-hidden rounded-md border border-slate-200 bg-white p-4">
                 <CatalogImage product={product} className="h-full w-full object-contain" />
@@ -199,67 +203,69 @@ export function ProductDetailModal({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-[#F8FAFC] px-6 py-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={downloadSpecSheet}
-              className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{lang === 'id' ? 'Unduh Spek' : 'Download Spec'}</span>
-            </button>
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
-            >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{lang === 'id' ? 'Tanya via WhatsApp' : 'Ask on WhatsApp'}</span>
-            </a>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="inline-flex items-center rounded-md border border-slate-300 bg-white">
+        <div className="border-t border-slate-200 bg-[#F8FAFC] px-4 py-3 pb-safe sm:px-6 sm:py-4">
+          <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-3">
+            <div className="grid grid-cols-2 gap-2 md:flex md:items-center">
               <button
                 type="button"
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
-                aria-label="Kurangi jumlah"
-                className="inline-flex h-9 w-9 items-center justify-center text-slate-600 hover:bg-slate-50 cursor-pointer"
+                onClick={downloadSpecSheet}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer whitespace-nowrap md:min-h-[38px]"
               >
-                <Minus className="h-3.5 w-3.5" />
+                <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{lang === 'id' ? 'Unduh Spek' : 'Download Spec'}</span>
               </button>
-              <span className="w-8 text-center font-mono text-sm font-medium text-slate-900 tabular-nums">
-                {qty}
-              </span>
-              <button
-                type="button"
-                onClick={() => setQty((q) => q + 1)}
-                aria-label="Tambah jumlah"
-                className="inline-flex h-9 w-9 items-center justify-center text-slate-600 hover:bg-slate-50 cursor-pointer"
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap md:min-h-[38px]"
               >
-                <Plus className="h-3.5 w-3.5" />
-              </button>
+                <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{lang === 'id' ? 'WhatsApp' : 'WhatsApp'}</span>
+              </a>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onAddToQuote(product.no, qty)}
-              className="inline-flex items-center gap-2 rounded-md bg-[#1D4ED8] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] cursor-pointer whitespace-nowrap"
-            >
-              {inQuote ? (
-                <>
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                  <span>{lang === 'id' ? 'Perbarui Daftar' : 'Update Quote List'}</span>
-                </>
-              ) : (
-                <>
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                  <span>{lang === 'id' ? 'Tambah ke Penawaran' : 'Add to Quote'}</span>
-                </>
-              )}
-            </button>
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="inline-flex shrink-0 items-center rounded-md border border-slate-300 bg-white">
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  aria-label="Kurangi jumlah"
+                  className="inline-flex h-11 w-11 items-center justify-center text-slate-600 hover:bg-slate-50 cursor-pointer md:h-9 md:w-9"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <span className="w-8 text-center font-mono text-sm font-medium text-slate-900 tabular-nums">
+                  {qty}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => q + 1)}
+                  aria-label="Tambah jumlah"
+                  className="inline-flex h-11 w-11 items-center justify-center text-slate-600 hover:bg-slate-50 cursor-pointer md:h-9 md:w-9"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onAddToQuote(product.no, qty)}
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] cursor-pointer whitespace-nowrap md:min-h-[38px] md:flex-none md:px-5"
+              >
+                {inQuote ? (
+                  <>
+                    <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{lang === 'id' ? 'Perbarui Daftar' : 'Update Quote List'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{lang === 'id' ? 'Tambah ke Penawaran' : 'Add to Quote'}</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -119,9 +119,9 @@ export function ContactSection({
         };
 
   return (
-    <section id="kontak" className="border-t border-slate-200 bg-[#F8FAFC] py-20 lg:py-24">
+    <section id="kontak" className="border-t border-slate-200 bg-[#F8FAFC] py-14 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <p className="text-xs font-medium tracking-wide text-[#1D4ED8]">
               {lang === 'id' ? 'Hubungi Kami' : 'Contact & Quotations'}
@@ -249,7 +249,7 @@ export function ContactSection({
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="mt-1.5 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none"
+                        className="mt-1.5 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none lg:h-10"
                       />
                       {errors.name && (
                         <p className="mt-1 text-xs text-rose-600">{errors.name}</p>
@@ -265,7 +265,7 @@ export function ContactSection({
                         type="text"
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
-                        className="mt-1.5 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none"
+                        className="mt-1.5 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none lg:h-10"
                       />
                     </div>
                   </div>
@@ -280,7 +280,7 @@ export function ContactSection({
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="mt-1.5 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none"
+                        className="mt-1.5 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none lg:h-10"
                       />
                       {errors.email && (
                         <p className="mt-1 text-xs text-rose-600">{errors.email}</p>
@@ -297,7 +297,7 @@ export function ContactSection({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+62 812 ..."
-                        className="mt-1.5 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none"
+                        className="mt-1.5 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none lg:h-10"
                       />
                       {errors.phone && (
                         <p className="mt-1 text-xs text-rose-600">{errors.phone}</p>
@@ -313,7 +313,7 @@ export function ContactSection({
                       id="inq-topic"
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
-                      className="mt-1.5 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none cursor-pointer"
+                      className="mt-1.5 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#1D4ED8] focus:outline-none cursor-pointer lg:h-10"
                     >
                       {Object.entries(topicLabels).map(([key, label]) => (
                         <option key={key} value={key}>
@@ -359,15 +359,15 @@ export function ContactSection({
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 pt-1">
-                    <p className="text-xs text-slate-500">
+                  <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <p className="text-center text-xs text-slate-500 sm:text-left">
                       {lang === 'id'
                         ? 'Respon estimasi 1 hari kerja.'
                         : 'Typical response within 1 business day.'}
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center rounded-md bg-[#1D4ED8] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] cursor-pointer whitespace-nowrap"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#1D4ED8] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] cursor-pointer whitespace-nowrap sm:w-auto"
                     >
                       {lang === 'id' ? 'Kirim Permintaan' : 'Submit Inquiry'}
                     </button>

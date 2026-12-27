@@ -4,7 +4,6 @@ import {
   CLIENT_SEGMENTS,
   COMPANY_INFO,
   HERO_IMAGE,
-  LIFECYCLE_STEPS,
   PRINCIPAL_COUNTRIES,
   SERVICES,
   STATS,
@@ -13,6 +12,8 @@ import type { InquiryRecord, Lang, ProductItem, QuoteItem } from './types/catalo
 import { CompareModal } from './components/CompareModal';
 import { ContactSection } from './components/ContactSection';
 import { Header } from './components/Header';
+import { LifecycleWorkflow } from './components/LifecycleWorkflow';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { ProductCatalog } from './components/ProductCatalog';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { QuoteDrawer } from './components/QuoteDrawer';
@@ -156,7 +157,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <div id="top" className="min-h-screen overflow-x-clip bg-[#F8FAFC] pb-16 text-[#0F172A] lg:pb-0">
       <Header
         lang={lang}
         quoteCount={totalQuoteCount}
@@ -166,8 +167,8 @@ export default function App() {
       <main>
         {/* Hero Section */}
         <section className="bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-            <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+            <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="flex flex-col justify-between lg:col-span-6">
                 <div>
                   <div className="flex items-center justify-between gap-4">
@@ -184,7 +185,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setLang('id')}
-                        className={`rounded-[4px] px-2 py-0.5 font-medium transition-colors cursor-pointer ${
+                        className={`min-h-[32px] min-w-[36px] rounded-[4px] px-2.5 py-1 font-medium transition-colors cursor-pointer sm:min-h-[28px] sm:py-0.5 ${
                           lang === 'id'
                             ? 'bg-white text-slate-900 shadow-xs'
                             : 'text-slate-500 hover:text-slate-800'
@@ -195,7 +196,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setLang('en')}
-                        className={`rounded-[4px] px-2 py-0.5 font-medium transition-colors cursor-pointer ${
+                        className={`min-h-[32px] min-w-[36px] rounded-[4px] px-2.5 py-1 font-medium transition-colors cursor-pointer sm:min-h-[28px] sm:py-0.5 ${
                           lang === 'en'
                             ? 'bg-white text-slate-900 shadow-xs'
                             : 'text-slate-500 hover:text-slate-800'
@@ -206,22 +207,22 @@ export default function App() {
                     </div>
                   </div>
 
-                  <h1 className="mt-6 font-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-slate-900 text-balance">
+                  <h1 className="mt-5 font-display text-[clamp(1.85rem,4vw,3.5rem)] font-bold leading-[1.1] tracking-tight text-slate-900 text-balance sm:mt-6">
                     {lang === 'id'
                       ? 'Instrumen presisi untuk laboratorium, teknik sipil, dan industri.'
                       : 'Precision instruments for laboratories, civil engineering, and industry.'}
                   </h1>
 
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-base">
                     {lang === 'id'
                       ? 'PT. Multibina Teknika Utama memasok 660 produk peralatan pengujian material, geoteknik, ilmiah, lingkungan, serta perangkat didactic/trainer lokal dan impor dengan dukungan kalibrasi, rekondisi, dan retrofit.'
                       : 'PT. Multibina Teknika Utama supplies 660 local and imported testing, geotechnical, scientific, environmental, and didactic trainer instruments backed by calibration, reconditioning, and retrofit services.'}
                   </p>
 
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
                     <a
                       href="#katalog"
-                      className="inline-flex items-center justify-center gap-2 rounded-md bg-[#1D4ED8] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] whitespace-nowrap"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-md bg-[#1D4ED8] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] whitespace-nowrap sm:flex-none"
                     >
                       <span>{lang === 'id' ? 'Jelajahi 660 Produk' : 'Explore 660 Products'}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -229,7 +230,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => jumpToContact('quotation')}
-                      className="inline-flex items-center justify-center px-3 py-2.5 text-sm font-medium text-slate-700 underline underline-offset-4 decoration-slate-300 transition-colors hover:text-slate-950 hover:decoration-slate-900 cursor-pointer whitespace-nowrap"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 cursor-pointer whitespace-nowrap sm:border-transparent sm:px-3 sm:underline sm:underline-offset-4 sm:decoration-slate-300 sm:hover:decoration-slate-900"
                     >
                       {lang === 'id' ? 'Ajukan Penawaran' : 'Request a Quote'}
                     </button>
@@ -244,7 +245,7 @@ export default function App() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="relative h-full min-h-[280px] overflow-hidden rounded-lg border border-slate-200 bg-[#F1F5F9]">
+                <div className="relative h-full min-h-[220px] overflow-hidden rounded-lg border border-slate-200 bg-[#F1F5F9] sm:min-h-[280px]">
                   {heroImgFailed ? (
                     <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 p-8 text-center">
                       <p className="font-display text-lg font-semibold text-slate-700">
@@ -269,7 +270,7 @@ export default function App() {
             </div>
 
             {/* Proof Strip */}
-            <div className="mt-12 grid grid-cols-2 gap-6 border-t border-slate-200 pt-8 md:grid-cols-4">
+            <div className="mt-12 grid grid-cols-2 gap-6 border-t border-slate-200 bg-[#eeeeee] pt-8 pb-8 text-center md:grid-cols-4">
               {STATS.map((stat) => (
                 <div key={stat.label.en}>
                   <p className="font-mono text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
@@ -299,14 +300,14 @@ export default function App() {
         />
 
         {/* Services & Lifecycle Support */}
-        <section id="layanan" className="bg-[#0F172A] py-20 text-slate-100 lg:py-24">
+        <section id="layanan" className="bg-[#0F172A] py-14 text-slate-100 sm:py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
                 <p className="text-xs font-medium tracking-wide text-blue-400">
                   {lang === 'id' ? 'Layanan Teknis & Purna Jual' : 'Technical & Lifecycle Services'}
                 </p>
-                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl text-balance">
+                <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl text-balance">
                   {lang === 'id'
                     ? 'Menjaga akurasi instrumen sepanjang siklus operasional'
                     : 'Maintaining instrument accuracy across the full service life'}
@@ -315,18 +316,21 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => jumpToContact('calibration')}
-                className="inline-flex items-center gap-2 self-start lg:self-end rounded-md border border-slate-700 bg-slate-800/70 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-md border border-slate-700 bg-slate-800/70 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 cursor-pointer whitespace-nowrap lg:self-end"
               >
                 <span>{lang === 'id' ? 'Jadwalkan Layanan Teknis' : 'Schedule Technical Service'}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 border-t border-slate-800 pt-10 md:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2">
               {SERVICES.map((service) => (
-                <div key={service.id} className="flex flex-col justify-between border-b border-slate-800 pb-8">
+                <div
+                  key={service.id}
+                  className="flex flex-col justify-between rounded-lg border border-slate-700/80 bg-slate-800/50 p-6 transition-colors duration-150 hover:border-slate-500 hover:bg-slate-800/80 sm:p-7"
+                >
                   <div>
-                    <div className="flex items-baseline justify-between gap-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="font-display text-xl font-semibold text-white">
                         <span className="mr-2 font-mono text-sm font-medium text-blue-400 tabular-nums">
                           {service.index}
@@ -340,16 +344,16 @@ export default function App() {
                     <p className="mt-3 text-sm leading-relaxed text-slate-300">
                       {service.summary[lang]}
                     </p>
-                    <ul className="mt-4 space-y-1.5 text-xs text-slate-400">
+                    <ul className="mt-5 space-y-2 text-xs text-slate-300/90">
                       {service.deliverables.map((d) => (
                         <li key={d.en} className="flex gap-2">
-                          <span aria-hidden="true">–</span>
+                          <span className="text-blue-400" aria-hidden="true">–</span>
                           <span>{d[lang]}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <div className="mt-5">
+                  <div className="mt-6 border-t border-slate-700/70 pt-4">
                     <button
                       type="button"
                       onClick={() => jumpToContact(service.id)}
@@ -367,31 +371,14 @@ export default function App() {
               ))}
             </div>
 
-            <div className="mt-14">
-              <p className="text-xs font-medium tracking-wide text-slate-400">
-                {lang === 'id'
-                  ? 'Alur Dukungan Terintegrasi'
-                  : 'End-to-End Lifecycle Workflow'}
-              </p>
-              <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-                {LIFECYCLE_STEPS.map((s) => (
-                  <div key={s.step} className="border-t border-slate-700 pt-4">
-                    <span className="font-mono text-xs text-blue-400 tabular-nums">{s.step}</span>
-                    <p className="mt-1 font-display text-sm font-semibold text-white">
-                      {s.title[lang]}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">{s.desc[lang]}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <LifecycleWorkflow lang={lang} />
           </div>
         </section>
 
         {/* Company Profile & Sourcing Countries */}
-        <section id="profil" className="bg-white py-20 lg:py-24">
+        <section id="profil" className="bg-white py-14 sm:py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
                 <p className="text-xs font-medium tracking-wide text-[#1D4ED8]">
                   {lang === 'id' ? 'Profil Perusahaan' : 'Company Profile'}
@@ -538,6 +525,12 @@ export default function App() {
         onRemove={handleRemoveFromQuote}
         onClearAll={() => setQuoteItems([])}
         onProceedToInquiry={() => jumpToContact('quotation')}
+      />
+
+      <MobileBottomNav
+        lang={lang}
+        quoteCount={totalQuoteCount}
+        onOpenQuote={() => setQuoteOpen(true)}
       />
     </div>
   );

@@ -29,7 +29,7 @@ export function Header({ lang, quoteCount, onOpenQuote }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-500 bg-[#475569]/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-16 lg:gap-8 lg:px-8">
         <a
           href="#top"
           className="inline-flex items-center whitespace-nowrap shrink-0"
@@ -38,13 +38,13 @@ export function Header({ lang, quoteCount, onOpenQuote }: HeaderProps) {
           <img
             src="/assets/aistudio/Logo_f4aceb0c.png"
             alt="PT. Multibina Teknika Utama"
-            className="h-9 w-auto object-contain"
+            className="h-8 w-auto object-contain lg:h-9"
           />
         </a>
 
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-100"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-100"
         >
           {navItems.map((item) => (
             <a
@@ -57,11 +57,11 @@ export function Header({ lang, quoteCount, onOpenQuote }: HeaderProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenQuote}
-            className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
+            className="hidden sm:inline-flex min-h-[40px] items-center justify-center rounded-md bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
           >
             {ctaLabel}
           </button>
@@ -71,7 +71,7 @@ export function Header({ lang, quoteCount, onOpenQuote }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-400 text-white hover:bg-slate-500 md:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-400 text-white hover:bg-slate-500 lg:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -79,7 +79,7 @@ export function Header({ lang, quoteCount, onOpenQuote }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-500 bg-[#475569] px-4 py-4 md:hidden">
+        <div className="border-t border-slate-500 bg-[#475569] px-4 py-3 lg:hidden">
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => (
               <a

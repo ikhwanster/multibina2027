@@ -49,3 +49,60 @@
 .text-balance {
   text-wrap: balance;
 }
+
+@keyframes workflowBeam {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(480%);
+    opacity: 0;
+  }
+}
+
+@keyframes workflowStepFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.workflow-beam {
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.9), transparent);
+  animation: workflowBeam 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.workflow-step-fill {
+  animation: workflowStepFill 2.4s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-beam {
+    display: none;
+  }
+  .workflow-step-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
