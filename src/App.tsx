@@ -455,12 +455,18 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
             <div className="max-w-sm">
-              <p className="font-display text-lg font-bold text-white">{COMPANY_INFO.brandShort}</p>
-              <p className="mt-1 text-xs font-medium text-slate-300">{COMPANY_INFO.legalName}</p>
-              <p className="mt-3 text-xs leading-relaxed text-slate-400">{COMPANY_INFO.address}</p>
+              <div className="inline-flex bg-transparent">
+                <img
+                  src="/assets/aistudio/Logo_Multibina_vertical_9b58ca05.png"
+                  alt={COMPANY_INFO.legalName}
+                  className="h-20 w-auto object-contain sm:h-24"
+                />
+              </div>
+              <p className="mt-3 text-xs font-medium text-slate-300">{COMPANY_INFO.legalName}</p>
+              <p className="mt-2 text-xs leading-relaxed text-slate-400">{COMPANY_INFO.address}</p>
             </div>
 
-            <div className="flex flex-wrap gap-x-8 gap-y-3 text-xs font-medium text-slate-300">
+            <div className="hidden flex-wrap gap-x-8 gap-y-3 text-xs font-medium text-slate-300 lg:flex">
               <a href="#katalog" className="hover:text-white transition-colors">
                 {lang === 'id' ? 'Katalog Produk' : 'Product Catalog'}
               </a>
@@ -475,7 +481,7 @@ export default function App() {
               </a>
             </div>
 
-            <div className="text-xs text-slate-400">
+            <div className="hidden text-xs text-slate-400 lg:block">
               <p className="font-mono tabular-nums">{COMPANY_INFO.phones[0]}</p>
               <p className="mt-1">{COMPANY_INFO.emails[0]}</p>
             </div>
