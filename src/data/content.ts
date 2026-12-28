@@ -198,3 +198,157 @@ export const CLIENT_SEGMENTS: { title: LocalizedText; desc: LocalizedText }[] = 
     },
   },
 ];
+
+export const COMPANY_PROFILE_PDF_URL =
+  '/assets/aistudio/Company_Profile_PT._Multi_Bina__2026__UPDATED__c5aad9b7.pdf';
+
+export const COMPANY_MANAGEMENT: { role: LocalizedText; names: string[] }[] = [
+  {
+    role: { id: 'Komisaris', en: 'Commissioners' },
+    names: ['Mr. M Isnan Pawennei', 'Mrs. Nadhila Khairina'],
+  },
+  {
+    role: { id: 'Direktur Utama', en: 'Managing Director' },
+    names: ['Mrs. Wida Widiastuti'],
+  },
+  {
+    role: { id: 'Direktur', en: 'Director' },
+    names: ['Mr. Abu Tholib'],
+  },
+];
+
+export const COMPANY_LEGALITY: { label: LocalizedText; value: string; note?: LocalizedText }[] = [
+  {
+    label: { id: 'Nama Badan Hukum', en: 'Legal Entity Name' },
+    value: 'PT. Multi Bina Teknika Utama',
+  },
+  {
+    label: { id: 'NIB (Perizinan Berusaha)', en: 'Business Identification No. (NIB)' },
+    value: '9120300291239',
+    note: { id: 'OSS Berbasis Risiko · Perubahan ke-7 (1 Des 2022)', en: 'Risk-Based OSS · Rev. 7 (Dec 1, 2022)' },
+  },
+  {
+    label: { id: 'KBLI Terdaftar', en: 'Registered Business Codes (KBLI)' },
+    value: '46691 · 46599 · 46652',
+    note: {
+      id: 'Alat laboratorium, mesin & perlengkapan besar, produk agrokimia',
+      en: 'Laboratory equipment, machinery & supplies, agrochemical products',
+    },
+  },
+  {
+    label: { id: 'NPWP', en: 'Tax ID (NPWP)' },
+    value: '01.955.056.5-028.000',
+  },
+  {
+    label: { id: 'SK Pengukuhan PKP', en: 'VAT Registration (PKP)' },
+    value: 'PEM-01876/WPJ.06/KP.0203/2009',
+  },
+  {
+    label: { id: 'SIUP', en: 'Trading License (SIUP)' },
+    value: '503/000223-BP2T/30-08/PM/III/2015',
+  },
+  {
+    label: { id: 'TDP', en: 'Company Registration (TDP)' },
+    value: '30.08.1.46.07942',
+  },
+  {
+    label: { id: 'API-U', en: 'General Importer License (API-U)' },
+    value: '280802382-P',
+    note: { id: 'Ref. sebelumnya: 090206415-P', en: 'Previous ref.: 090206415-P' },
+  },
+  {
+    label: { id: 'NPIK', en: 'Special Importer ID (NPIK)' },
+    value: '1.31.73.07.06066/DAGLU/X/2006',
+  },
+  {
+    label: { id: 'Akta & SK Menkumham Terbaru', en: 'Latest Deed & Ministry Decree' },
+    value: 'AHU-AH.01.09-0147843 (2024)',
+    note: { id: 'Notaris Chairul Anam Abdullah, SH., M.Kn. · 17 April 2024', en: 'Notary Chairul Anam Abdullah, SH., M.Kn. · Apr 17, 2024' },
+  },
+];
+
+export const OFFICIAL_PRINCIPALS: { name: string; focus: LocalizedText }[] = [
+  { name: 'HUMBOLDT', focus: { id: 'Uji tanah, beton, aspal & agregat (USA)', en: 'Soil, concrete, asphalt & aggregate (USA)' } },
+  { name: 'GCTS Testing Systems', focus: { id: 'Sistem uji geoteknik terkomputerisasi', en: 'Computer-controlled geotechnical testing' } },
+  { name: 'WANCE', focus: { id: 'Mesin uji tarik, impact & fatigue (UTM)', en: 'Universal, impact & fatigue testing machines' } },
+  { name: 'FORM+TEST', focus: { id: 'Mesin uji tekan & lentur presisi tinggi', en: 'High-precision compression & flexure rigs' } },
+  { name: 'UTS (Unit Test)', focus: { id: 'Mesin uji tekan beton & aksesori', en: 'Concrete compression machines & accessories' } },
+  { name: 'IRD', focus: { id: 'Sistem lalu lintas, jembatan & WIM', en: 'Traffic enforcement, bridge & WIM systems' } },
+  { name: 'PipeHawk plc', focus: { id: 'Ground Probing Radar (GPR) & utilitas', en: 'Ground Probing Radar (GPR) & utility detection' } },
+  { name: 'PTI', focus: { id: 'Peralatan uji laboratorium aspal & agregat', en: 'Hot-mix asphalt & aggregate lab equipment' } },
+  { name: 'Gouda Geo-Equipment', focus: { id: 'Investigasi geoteknik, CPT/CPTU & SPT', en: 'Geotechnical CPT/CPTU & SPT rigs' } },
+  { name: 'PaveTesting', focus: { id: 'Pengujian perkerasan & permukaan jalan', en: 'Pavement & road surface testing (FWD)' } },
+  { name: 'Phase II', focus: { id: 'Metrologi & pengujian kekerasan material', en: 'Metrology & material hardness testing' } },
+  { name: 'PeakTech', focus: { id: 'Alat ukur listrik, lingkungan & lab', en: 'Electrical, environmental & lab meters' } },
+  { name: 'MAURER', focus: { id: 'Termometer inframerah & pirometer', en: 'Infrared thermometers & pyrometers' } },
+  { name: 'Columbia Weather', focus: { id: 'Stasiun cuaca otomatis & pemantauan', en: 'Automated weather monitoring stations' } },
+  { name: 'OMEGA', focus: { id: 'Sensor suhu, tekanan, aliran & akuisisi data', en: 'Process sensors & data acquisition' } },
+  { name: 'Forestry Suppliers', focus: { id: 'Peralatan kehutanan, survei & lingkungan', en: 'Forestry, surveying & field supplies' } },
+  { name: 'ZETA', focus: { id: 'Metrologi optik otomatis & profilometri 3D', en: 'Automated optical metrology & 3D profiling' } },
+  { name: 'POWTEK', focus: { id: 'Motor vibrator elektrik industri', en: 'Industrial rotary electric vibrators' } },
+  { name: 'WINTERSTEIGER', focus: { id: 'Mesin riset benih & pertanian presisi', en: 'Seed research & field trial machinery' } },
+  { name: 'Westrup', focus: { id: 'Mesin pembersih & pemilah biji-bijian', en: 'Seed & grain cleaning/separation systems' } },
+  { name: 'DIDATEC', focus: { id: 'Perangkat praktikum & trainer vokasi', en: 'Technical education & didactic trainers' } },
+  { name: 'FASEP', focus: { id: 'Peralatan spooring & balancing otomotif', en: 'Automotive wheel aligner & balancer' } },
+  { name: 'UGT', focus: { id: 'Instrumen hidrologi tanah & lysimeter', en: 'Soil hydrology & lysimeter technology' } },
+  { name: 'bbe Moldaenke', focus: { id: 'Instrumentasi biofisika & pemantauan air', en: 'Biophysical & water quality monitoring' } },
+];
+
+export const FEATURED_UNIVERSITIES: string[] = [
+  'Universitas Indonesia (UI)',
+  'Institut Pertanian Bogor (IPB)',
+  'Universitas Gadjah Mada (UGM)',
+  'Institut Teknologi Sepuluh Nopember (ITS)',
+  'Universitas Diponegoro (Undip)',
+  'Universitas Padjadjaran (Unpad)',
+  'Universitas Brawijaya',
+  'Universitas Hasanuddin',
+  'Universitas Sumatera Utara (USU)',
+  'Universitas Andalas',
+  'Universitas Sriwijaya',
+  'Universitas Sebelas Maret (UNS)',
+  'Universitas Negeri Yogyakarta (UNY)',
+  'Universitas Negeri Surabaya (UNESA)',
+  'Universitas Negeri Semarang',
+  'Universitas Jember',
+  'Universitas Sam Ratulangi',
+  'Universitas Syiah Kuala',
+  'Universitas Riau & Jambi',
+  'Universitas Pattimura & Tadulako',
+  'Politeknik Manufaktur Bandung',
+  'Politeknik Negeri Bandung (Polban)',
+  'Politeknik Negeri Jakarta (PNJ)',
+  'Politeknik Negeri Semarang & Sriwijaya',
+  'Politeknik Perkapalan Negeri Surabaya',
+  'Politeknik Elektronika Negeri',
+];
+
+export const FEATURED_INDUSTRIES: string[] = [
+  'PT. Adhi Karya',
+  'PT. Wijaya Karya & Wika Beton',
+  'PT. Rekayasa Industri',
+  'PT. Petrosea',
+  'PT. Indocement Tunggal Prakarsa',
+  'PT. Semen Gresik (Persero) Tbk',
+  'PT. Semen Padang & Semen Tonasa',
+  'PT. Semen Cibinong & Andalas',
+  'PT. Pupuk Sriwidjaja',
+  'PT. United Tractors',
+  'PT. Tripatra & PT. Truba Jurong',
+  'PT. Virama Karya & PT. Yodya Karya',
+  'PT. Bechtel Indonesia',
+  'Kajima Corporation & Obayashi Jaya Yala',
+  'Chiyoda International Indonesia',
+  'Hyundai Engineering',
+  'PT. Pamapersada Nusantara',
+  'PT. Elnusa & PT. Wasco',
+  'PT. Bukaka Teknik Utama',
+  'PT. Jaya Konstruksi & Jaya Readymix',
+  'PT. Conbloc Indonesia & RMC Readymix',
+  'PT. Sika Nusa Pratama',
+  'PT. Hume Concrete Indonesia',
+  'PT. Fajar Gemilang Semesta',
+  'PT. Indonesia Pondasi & Pondasi Kiscon',
+  'Thies Contractors Indonesia',
+];
+

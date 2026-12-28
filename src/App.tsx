@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
-  CLIENT_SEGMENTS,
   COMPANY_INFO,
   HERO_IMAGE,
-  PRINCIPAL_COUNTRIES,
   SERVICES,
   STATS,
 } from './data/content';
 import type { InquiryRecord, Lang, ProductItem, QuoteItem } from './types/catalog';
+import { CompanyProfileSection } from './components/CompanyProfileSection';
 import { CompareModal } from './components/CompareModal';
 import { ContactSection } from './components/ContactSection';
 import { Header } from './components/Header';
@@ -80,7 +79,41 @@ export default function App() {
   useEffect(() => {
     window.localStorage.setItem(LANG_STORAGE_KEY, lang);
     document.documentElement.lang = lang;
-  }, [lang]);
+
+    const currentUrl = `${window.location.origin}${window.location.pathname}`;
+    const ogImageUrl = `${window.location.origin}/assets/og-multibina.jpg`;
+    const baseTitle =
+      lang === 'id'
+        ? 'PT. Multibina Teknika Utama — Alat Uji Lab & Teknik Sipil'
+        : 'PT. Multibina Teknika Utama — Lab & Civil Testing Equipment';
+    const description =
+      lang === 'id'
+        ? 'Pemasok 660 alat uji laboratorium, teknik sipil, geoteknik, ilmiah, lingkungan, serta layanan kalibrasi & retrofit sejak 1997. Minta penawaran.'
+        : 'Supplier of 660 laboratory, civil engineering, geotechnical, scientific, and environmental testing instruments with calibration & retrofit since 1997.';
+
+    document.title = selectedProduct
+      ? `${selectedProduct.sku} — ${selectedProduct.nama} | ${COMPANY_INFO.brandShort}`
+      : baseTitle;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', currentUrl);
+
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', baseTitle);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', currentUrl);
+    setMeta('meta[property="og:image"]', ogImageUrl);
+    setMeta('meta[property="og:locale"]', lang === 'id' ? 'id_ID' : 'en_US');
+    setMeta('meta[property="og:locale:alternate"]', lang === 'id' ? 'en_US' : 'id_ID');
+    setMeta('meta[name="twitter:title"]', baseTitle);
+    setMeta('meta[name="twitter:description"]', description);
+    setMeta('meta[name="twitter:image"]', ogImageUrl);
+  }, [lang, selectedProduct]);
 
   useEffect(() => {
     window.localStorage.setItem(QUOTE_STORAGE_KEY, JSON.stringify(quoteItems));
@@ -375,71 +408,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Company Profile & Sourcing Countries */}
-        <section id="profil" className="bg-white py-14 sm:py-16 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-5">
-                <p className="text-xs font-medium tracking-wide text-[#1D4ED8]">
-                  {lang === 'id' ? 'Profil Perusahaan' : 'Company Profile'}
-                </p>
-                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl text-balance">
-                  {lang === 'id'
-                    ? 'Mitra teknis laboratorium & konstruksi sejak 1997'
-                    : 'Technical laboratory & construction partner since 1997'}
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  {lang === 'id'
-                    ? 'PT. Multibina Teknika Utama berperan sebagai agen dan distributor peralatan uji teknik sipil, geologi, ilmiah, pemantauan lingkungan, industri, serta alat peraga pendidikan. Seluruh unit dipilih untuk ketahanan jangka panjang dan kepatuhan standar pengujian internasional.'
-                    : 'PT. Multibina Teknika Utama operates as an authorized agent and distributor of civil engineering, geological, scientific, environmental monitoring, industrial, and didactic equipment selected for durability and international standard compliance.'}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  {lang === 'id'
-                    ? `Data e-katalog ini disinkronkan dari ${COMPANY_INFO.ecatalogSource}. Untuk dokumen spesifikasi privat prinsipal, kami juga mengelola portal ${COMPANY_INFO.catalogPortal}.`
-                    : `Catalog inventory is synchronized from ${COMPANY_INFO.ecatalogSource}. Private principal datasheets are also accessible through ${COMPANY_INFO.catalogPortal}.`}
-                </p>
-              </div>
-
-              <div className="lg:col-span-7">
-                <h3 className="text-xs font-semibold tracking-wide text-slate-900">
-                  {lang === 'id'
-                    ? 'Sumber Produk & Negara Asal E-Katalog'
-                    : 'Catalog Sourcing & Origin Breakdown'}
-                </h3>
-                <div className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 sm:grid-cols-2">
-                  {PRINCIPAL_COUNTRIES.map((item) => (
-                    <div key={item.country.en} className="bg-white p-5">
-                      <p className="font-display text-base font-semibold text-slate-900">
-                        {item.country[lang]}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-600">{item.focus[lang]}</p>
-                      <p className="mt-2 font-mono text-[11px] text-slate-500">{item.note}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-16 border-t border-slate-200 pt-12">
-              <h3 className="text-xs font-semibold tracking-wide text-slate-900">
-                {lang === 'id' ? 'Segmen Pengguna & Institusi' : 'Sectors We Serve'}
-              </h3>
-              <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                {CLIENT_SEGMENTS.map((seg, idx) => (
-                  <div key={seg.title.en}>
-                    <p className="font-mono text-xs text-slate-400 tabular-nums">0{idx + 1}.</p>
-                    <h4 className="mt-1.5 font-display text-base font-semibold text-slate-900">
-                      {seg.title[lang]}
-                    </h4>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                      {seg.desc[lang]}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <CompanyProfileSection lang={lang} />
 
         <ContactSection
           lang={lang}
