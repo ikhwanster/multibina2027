@@ -7,12 +7,14 @@ import {
   STATS,
 } from './data/content';
 import type { InquiryRecord, Lang, ProductItem, QuoteItem } from './types/catalog';
+import { PRODUCT_ARTICLES } from './data/articles';
 import { CompanyProfileSection } from './components/CompanyProfileSection';
 import { CompareModal } from './components/CompareModal';
 import { ContactSection } from './components/ContactSection';
 import { Header } from './components/Header';
 import { LifecycleWorkflow } from './components/LifecycleWorkflow';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { ProductArticlesPage } from './components/ProductArticlesPage';
 import { ProductCatalog } from './components/ProductCatalog';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { QuoteDrawer } from './components/QuoteDrawer';
@@ -57,6 +59,16 @@ export default function App() {
   const [prefillTopic, setPrefillTopic] = useState<string>('quotation');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
+  const [activePage, setActivePage] = useState<'home' | 'articles'>(() => {
+    if (typeof window === 'undefined') return 'home';
+    return window.location.hash.startsWith('#artikel') ? 'articles' : 'home';
+  });
+  const [selectedArticleNo, setSelectedArticleNo] = useState<number | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const m = window.location.hash.match(/^#artikel\/(\d+)$/);
+    return m ? Number(m[1]) : null;
+  });
+
   const fetchCatalog = useCallback(async () => {
     setCatalogLoading(true);
     setCatalogError(null);
@@ -77,19 +89,61 @@ export default function App() {
   }, [fetchCatalog]);
 
   useEffect(() => {
+    const syncFromHash = () => {
+      const h = window.location.hash;
+      const articleMatch = h.match(/^#artikel\/(\d+)$/);
+      if (articleMatch) {
+        setActivePage('articles');
+        setSelectedArticleNo(Number(articleMatch[1]));
+      } else if (h === '#artikel') {
+        setActivePage('articles');
+        setSelectedArticleNo(null);
+      } else {
+        setActivePage('home');
+        setSelectedArticleNo(null);
+      }
+    };
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  useEffect(() => {
     window.localStorage.setItem(LANG_STORAGE_KEY, lang);
     document.documentElement.lang = lang;
 
-    const currentUrl = `${window.location.origin}${window.location.pathname}`;
+    const currentUrl = `${window.location.origin}${window.location.pathname}${
+      activePage === 'articles'
+        ? selectedArticleNo
+          ? `#artikel/${selectedArticleNo}`
+          : '#artikel'
+        : ''
+    }`;
     const ogImageUrl = `${window.location.origin}/assets/og-multibina.jpg`;
+    const activeArticle = selectedArticleNo
+      ? PRODUCT_ARTICLES.find((a) => a.productNo === selectedArticleNo) ?? null
+      : null;
+
     const baseTitle =
-      lang === 'id'
-        ? 'PT. Multibina Teknika Utama — Alat Uji Lab & Teknik Sipil'
-        : 'PT. Multibina Teknika Utama — Lab & Civil Testing Equipment';
+      activePage === 'articles'
+        ? activeArticle
+          ? `${activeArticle.headline[lang]} | ${COMPANY_INFO.brandShort}`
+          : lang === 'id'
+            ? 'Artikel & Panduan Produk Katalog | PT. Multibina Teknika Utama'
+            : 'Product Articles & Guides | PT. Multibina Teknika Utama'
+        : lang === 'id'
+          ? 'PT. Multibina Teknika Utama — Alat Uji Lab & Teknik Sipil'
+          : 'PT. Multibina Teknika Utama — Lab & Civil Testing Equipment';
+
     const description =
-      lang === 'id'
-        ? 'Pemasok 660 alat uji laboratorium, teknik sipil, geoteknik, ilmiah, lingkungan, serta layanan kalibrasi & retrofit sejak 1997. Minta penawaran.'
-        : 'Supplier of 660 laboratory, civil engineering, geotechnical, scientific, and environmental testing instruments with calibration & retrofit since 1997.';
+      activePage === 'articles'
+        ? activeArticle
+          ? activeArticle.lead[lang]
+          : lang === 'id'
+            ? 'Penjelasan fungsi, kegunaan, dan keunggulan produk e-katalog PT. Multibina Teknika Utama mulai dari urutan pertama hingga ke-10.'
+            : 'Functions, use cases, and key advantages of PT. Multibina Teknika Utama catalog instruments (#001 to #010).'
+        : lang === 'id'
+          ? 'Pemasok 660 alat uji laboratorium, teknik sipil, geoteknik, ilmiah, lingkungan, serta layanan kalibrasi & retrofit sejak 1997. Minta penawaran.'
+          : 'Supplier of 660 laboratory, civil engineering, geotechnical, scientific, and environmental testing instruments with calibration & retrofit since 1997.';
 
     document.title = selectedProduct
       ? `${selectedProduct.sku} — ${selectedProduct.nama} | ${COMPANY_INFO.brandShort}`
@@ -113,7 +167,7 @@ export default function App() {
     setMeta('meta[name="twitter:title"]', baseTitle);
     setMeta('meta[name="twitter:description"]', description);
     setMeta('meta[name="twitter:image"]', ogImageUrl);
-  }, [lang, selectedProduct]);
+  }, [lang, selectedProduct, activePage, selectedArticleNo]);
 
   useEffect(() => {
     window.localStorage.setItem(QUOTE_STORAGE_KEY, JSON.stringify(quoteItems));
@@ -175,11 +229,45 @@ export default function App() {
     });
   };
 
+  const handleNavigate = (page: 'home' | 'articles', sectionId?: string) => {
+    if (page === 'articles') {
+      setActivePage('articles');
+      setSelectedArticleNo(null);
+      window.history.pushState(null, '', '#artikel');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const wasArticles = activePage === 'articles';
+    setActivePage('home');
+    setSelectedArticleNo(null);
+
+    if (sectionId) {
+      window.history.pushState(null, '', `#${sectionId}`);
+      if (wasArticles) {
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      } else {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      window.history.pushState(null, '', '#top');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleSelectArticle = (productNo: number | null) => {
+    setSelectedArticleNo(productNo);
+    setActivePage('articles');
+    window.history.pushState(null, '', productNo ? `#artikel/${productNo}` : '#artikel');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const jumpToContact = (topicId: string) => {
     setPrefillTopic(topicId);
     setQuoteOpen(false);
-    const el = document.getElementById('kontak');
-    el?.scrollIntoView({ behavior: 'smooth' });
+    handleNavigate('home', 'kontak');
   };
 
   const handleInquirySaved = (record: InquiryRecord) => {
@@ -194,10 +282,25 @@ export default function App() {
       <Header
         lang={lang}
         quoteCount={totalQuoteCount}
+        activePage={activePage}
+        onNavigate={handleNavigate}
         onOpenQuote={() => setQuoteOpen(true)}
       />
 
       <main>
+        {activePage === 'articles' ? (
+          <ProductArticlesPage
+            products={products}
+            lang={lang}
+            quoteIds={quoteIds}
+            selectedArticleNo={selectedArticleNo}
+            onSelectArticle={handleSelectArticle}
+            onBackHome={() => handleNavigate('home')}
+            onAddToQuote={(id) => handleAddToQuote(id, 1)}
+            onOpenProductDetail={setSelectedProduct}
+          />
+        ) : (
+        <>
         {/* Hero Section */}
         <section className="bg-white">
           <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
@@ -418,6 +521,8 @@ export default function App() {
           onInquirySaved={handleInquirySaved}
           recentInquiries={recentInquiries}
         />
+        </>
+        )}
       </main>
 
       <footer className="border-t border-slate-800 bg-[#0F172A] py-12 text-slate-300">
@@ -436,16 +541,54 @@ export default function App() {
             </div>
 
             <div className="hidden flex-wrap gap-x-8 gap-y-3 text-xs font-medium text-slate-300 lg:flex">
-              <a href="#katalog" className="hover:text-white transition-colors">
+              <a
+                href="#katalog"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate('home', 'katalog');
+                }}
+                className="hover:text-white transition-colors"
+              >
                 {lang === 'id' ? 'Katalog Produk' : 'Product Catalog'}
               </a>
-              <a href="#layanan" className="hover:text-white transition-colors">
+              <a
+                href="#artikel"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate('articles');
+                }}
+                className="hover:text-white transition-colors"
+              >
+                {lang === 'id' ? 'Artikel Produk' : 'Product Articles'}
+              </a>
+              <a
+                href="#layanan"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate('home', 'layanan');
+                }}
+                className="hover:text-white transition-colors"
+              >
                 {lang === 'id' ? 'Layanan Teknis' : 'Services'}
               </a>
-              <a href="#profil" className="hover:text-white transition-colors">
+              <a
+                href="#profil"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate('home', 'profil');
+                }}
+                className="hover:text-white transition-colors"
+              >
                 {lang === 'id' ? 'Profil Perusahaan' : 'Company Profile'}
               </a>
-              <a href="#kontak" className="hover:text-white transition-colors">
+              <a
+                href="#kontak"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate('home', 'kontak');
+                }}
+                className="hover:text-white transition-colors"
+              >
                 {lang === 'id' ? 'Kontak' : 'Contact'}
               </a>
             </div>
@@ -505,6 +648,8 @@ export default function App() {
       <MobileBottomNav
         lang={lang}
         quoteCount={totalQuoteCount}
+        activePage={activePage}
+        onNavigate={handleNavigate}
         onOpenQuote={() => setQuoteOpen(true)}
       />
     </div>
