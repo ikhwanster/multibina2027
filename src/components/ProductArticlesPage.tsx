@@ -137,8 +137,8 @@ export function ProductArticlesPage({
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
               {lang === 'id'
-                ? 'Edisi awal memuat 10 artikel produk berurutan dari katalog #001 hingga #010 untuk membantu Anda memahami fungsi, keunggulan utama, serta kesesuaian aplikasi di laboratorium atau proyek Anda.'
-                : 'This initial edition covers the first 10 catalog products (#001 through #010), outlining primary functions, key advantages, and recommended applications.'}
+                ? `Memuat ${PRODUCT_ARTICLES.length} artikel produk berurutan dari katalog #001 hingga #${String(PRODUCT_ARTICLES.length).padStart(3, '0')} untuk membantu Anda memahami fungsi, keunggulan utama, serta kesesuaian aplikasi di laboratorium atau proyek Anda.`
+                : `Covers the first ${PRODUCT_ARTICLES.length} catalog products (#001 through #${String(PRODUCT_ARTICLES.length).padStart(3, '0')}), outlining primary functions, key advantages, and recommended applications.`}
             </p>
           </div>
 

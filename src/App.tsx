@@ -139,8 +139,8 @@ export default function App() {
         ? activeArticle
           ? activeArticle.lead[lang]
           : lang === 'id'
-            ? 'Penjelasan fungsi, kegunaan, dan keunggulan produk e-katalog PT. Multibina Teknika Utama mulai dari urutan pertama hingga ke-10.'
-            : 'Functions, use cases, and key advantages of PT. Multibina Teknika Utama catalog instruments (#001 to #010).'
+            ? `Penjelasan fungsi, kegunaan, dan keunggulan produk e-katalog PT. Multibina Teknika Utama mulai dari urutan #001 hingga #${String(PRODUCT_ARTICLES.length).padStart(3, '0')}.`
+            : `Functions, use cases, and key advantages of PT. Multibina Teknika Utama catalog instruments (#001 to #${String(PRODUCT_ARTICLES.length).padStart(3, '0')}).`
         : lang === 'id'
           ? 'Pemasok 660 alat uji laboratorium, teknik sipil, geoteknik, ilmiah, lingkungan, serta layanan kalibrasi & retrofit sejak 1997. Minta penawaran.'
           : 'Supplier of 660 laboratory, civil engineering, geotechnical, scientific, and environmental testing instruments with calibration & retrofit since 1997.';
